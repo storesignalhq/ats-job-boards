@@ -81,6 +81,8 @@ Reading every board means one request per company at least, per-system rate limi
 
 **[Career Site Jobs Search on Apify](https://apify.com/storesignal/ats-jobs-scraper)** returns jobs from all boards in this list (or your own list) in one normalized schema, with filters for title keywords, location, remote and posting date. It costs $1 per 1,000 jobs returned, plus a flat $0.30 for a run that scans more than 500 boards; boards with no matching jobs are free. A walkthrough with real numbers and code: [Who is hiring for RevOps right now? Turn 690,000 live job posts into a lead list](https://dev.to/storesignalhq/who-is-hiring-for-revops-right-now-turn-690000-live-job-posts-into-a-lead-list-47lb).
 
+If you only need what was posted recently, **[Fresh Jobs Search on Apify](https://apify.com/storesignal/fresh-jobs-search)** answers in seconds from a database of postings of the last 14 days, with descriptions. It costs $0.0005 per job returned. A free daily sample of the newest postings (up to 5,000 rows, no descriptions) is on Hugging Face: [storesignalhq/fresh-jobs-sample](https://huggingface.co/datasets/storesignalhq/fresh-jobs-sample).
+
 ## How the list was built
 
 1. Candidate board URLs come from the [Common Crawl](https://commoncrawl.org/) URL index (open data): every URL on the 12 systems' board hosts, reduced to unique company slugs.
