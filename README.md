@@ -3,13 +3,13 @@
 An open list of company job boards hosted on 12 applicant tracking systems (ATS): Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Teamtailor, BambooHR, Breezy, Pinpoint and Rippling. Each board was checked against the system's public job-board endpoint. Use it to build a job aggregator, track hiring at a set of companies, or find out which ATS a company uses.
 
 <!-- stats -->
-Verified on 2026-12-04.
+Verified on 2026-12-05.
 
 | System | Boards | Open jobs when verified |
 |---|---:|---:|
 | greenhouse | 5,591 | 196,118 |
 | ashby | 3,440 | 63,800 |
-| workable | 3,375 | 142,871 |
+| workable | 3,413 | 143,544 |
 | recruitee | 2,133 | 35,172 |
 | smartrecruiters | 1,513 | 248,643 |
 | lever | 301 | 27,264 |
@@ -19,7 +19,7 @@ Verified on 2026-12-04.
 | breezy | 1,771 | 29,931 |
 | pinpoint | 147 | 5,872 |
 | rippling | 1,566 | 21,811 |
-| **Total** | **31,647** | **877,152** |
+| **Total** | **31,685** | **877,825** |
 <!-- /stats -->
 
 Only boards that answered with at least one open job on the verification date are included.
@@ -75,13 +75,40 @@ python fetch_jobs.py --ats greenhouse --top 50 --title "data engineer" > jobs.js
 
 The script sends one request per second and stops on HTTP 429. Please keep it that way: these endpoints are free because people do not hammer them.
 
+## Which companies use which system?
+
+The boards with the most open jobs on the verification date. Sort `boards.csv` by `ats` and `open_jobs` for the full list.
+
+<!-- systems -->
+| System | Companies | Largest boards |
+|---|---:|---|
+| Greenhouse | 5,591 | Svetness Personal Training, Prolific Academic Ltd, EōS Fitness, Pulse Healthcare, SpaceX, BAYADA Home Health Care, Anduril Industries, Liquid Personnel |
+| Lever | 301 | boxlunch, jobgether, aogarciaagency, veeva, gopuff, bluelightconsulting, ivcevidensia, lyrahealth |
+| Ashby | 3,440 | bjakcareer, openai, airapps, airwallex, lilt-production, allarahealth, neura-robotics-gmbh, alpacahealth |
+| Workable | 3,413 | Kreyco, Next Job Abroad, Pavago, Mindrift, Mercier Consultancy Group, Huzzle, Clients Blackbox, Inc., NoGigiddy |
+| SmartRecruiters | 1,513 | Domino's, Groupement Mousquetaires, Endeavor IT Solution, Sonsoft Inc, AccorHotel, AECOM, Bosch Group, SGS |
+| Recruitee | 2,133 | TransPerfect, VDK Groep B.V., Dura Vermeer, aaff B.V., Careyn, Tab med GmbH, Boulangerie Ange, GGz Centraal |
+| Personio | 2,974 | 1KOMMA5° Technology GmbH, skalbach-gmbh, ]init[ AG, Brillen Rottler GmbH & Co. KG, TMS Trademarketing Service GmbH, FLZR GmbH, zahneins GmbH, GeldernMED Therapiezentrum GmbH |
+| Teamtailor | 2,191 | Burjline Builders, Academee CFA, Advantage Medical Staffing, ALE-HOP, AniCura Group, Atlantique Automatismes Incendie, OBRAMAT ES, Capio |
+| BambooHR | 6,645 | upike, armstrongfluidtechnology, 401auto, ems, orag, baileynelson, foodpeople, morrisonexpress |
+| Breezy | 1,771 | American Logistics Authority, ThirdChannel, Kimmel & Associates, SRS Merchandising, KARE, Home Genius Exteriors, Everstar, ISMIRA RECRUITMENT AGENCY |
+| Pinpoint | 147 | trilongroup, davies, vgroup, compasshealthnetwork, kempinski, impulsespace, ymcaboston, keystoneclear |
+| Rippling | 1,566 | rippling, petfolk, barrys-careers, carbon-health, contour-education, nws, mindcaresolutions-careers, popstroke-job-board-1924 |
+<!-- /systems -->
+
 ## Need all the jobs, not the list?
 
-Reading every board means one request per company at least, per-system rate limits, retries, pagination and 12 different response formats. If you would rather not maintain that, the same directory is built into a hosted scraper:
+Reading every board means one request per company at least, per-system rate limits, retries, pagination and 12 different response formats. We run that every day and keep the result in a database of 760,000+ open postings. Pick the form that fits:
 
-**[Career Site Jobs Search on Apify](https://apify.com/storesignal/ats-jobs-scraper)** returns jobs from all boards in this list (or your own list) in one normalized schema, with filters for title keywords, location, remote and posting date. It costs $1 per 1,000 jobs returned, plus a flat $0.30 for a run that scans more than 500 boards; boards with no matching jobs are free. A walkthrough with real numbers and code: [Who is hiring for RevOps right now? Turn 690,000 live job posts into a lead list](https://dev.to/storesignalhq/who-is-hiring-for-revops-right-now-turn-690000-live-job-posts-into-a-lead-list-47lb).
+| You want | Use | Price |
+|---|---|---|
+| A REST API to call from your app | [Fresh Jobs DB API](https://rapidapi.com/storesignalhq/api/fresh-jobs-db): search by keyword, company, country, remote flag, seniority, salary and posting age | Free plan with 100 requests a month, paid plans from $9.99 |
+| A search result as JSON, CSV or Excel | [Fresh Jobs Search on Apify](https://apify.com/storesignal/fresh-jobs-search): the same database, no code needed | $0.0005 per job returned |
+| Live data straight from the boards, or your own list of companies | [Career Site Jobs Search on Apify](https://apify.com/storesignal/ats-jobs-scraper): reads the boards during the run, one normalized schema | $1 per 1,000 jobs, plus $0.30 for a run over more than 500 boards |
+| A free sample to try first | [fresh-jobs-sample](https://huggingface.co/datasets/storesignalhq/fresh-jobs-sample): up to 5,000 of the newest postings, refreshed daily | Free |
+| The whole database as a daily file | Write to storesignalhq@proton.me with the fields and format you need | On request |
 
-If you only need what was posted recently, **[Fresh Jobs Search on Apify](https://apify.com/storesignal/fresh-jobs-search)** answers in seconds from a daily-refreshed database of 700,000+ open postings, with descriptions. It costs $0.0005 per job returned. A free daily sample of the newest postings (up to 5,000 rows, no descriptions) is on Hugging Face: [storesignalhq/fresh-jobs-sample](https://huggingface.co/datasets/storesignalhq/fresh-jobs-sample).
+A walkthrough with real numbers and code: [Who is hiring for RevOps right now? Turn 690,000 live job posts into a lead list](https://dev.to/storesignalhq/who-is-hiring-for-revops-right-now-turn-690000-live-job-posts-into-a-lead-list-47lb).
 
 ## How the list was built
 
