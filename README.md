@@ -98,7 +98,7 @@ The boards with the most open jobs on the verification date. Sort `boards.csv` b
 
 ## Need all the jobs, not the list?
 
-Reading every board means one request per company at least, per-system rate limits, retries, pagination and 12 different response formats. We run that every day and keep the result in a database of 760,000+ open postings. Pick the form that fits:
+Reading every board means one request per company at least, per-system rate limits, retries, pagination and 12 different response formats. We run that every day and keep the result in a database of 760,000+ open postings. [See live results without a key](https://fresh-jobs-api.storesignalhq.workers.dev/), with the cost worked out for a job board: all 110,000 remote jobs plus updates fit in the $9.99 plan. Pick the form that fits:
 
 | You want | Use | Price |
 |---|---|---|
